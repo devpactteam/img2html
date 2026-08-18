@@ -32,7 +32,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
 
 ## Phase 1 — Core services
 
-- [ ] T1.1 LLM client wrapper using the `openai` npm SDK configured with
+- [x] T1.1 LLM client wrapper using the `openai` npm SDK configured with
       `{ baseURL: LLM_BASE_URL, apiKey: LLM_API_KEY }` (OpenAI-compatible,
       GapGPT). Single `llmCall({stage, messages, images?, jsonSchema?})`, model
       chosen per stage from env, retries with exponential backoff (3 attempts),
