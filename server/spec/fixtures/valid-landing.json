@@ -1,0 +1,59 @@
+{
+  "canvas": { "widthPx": 1440, "heightPx": 900 },
+  "layout": {
+    "id": "root",
+    "type": "frame",
+    "box": { "x": 0, "y": 0, "width": 1, "height": 1 },
+    "backgroundRef": "bg",
+    "children": [
+      {
+        "id": "header",
+        "type": "frame",
+        "box": { "x": 0, "y": 0, "width": 1, "height": 0.08 },
+        "children": [
+          {
+            "id": "logo",
+            "type": "text",
+            "box": { "x": 0.02, "y": 0.02, "width": 0.1, "height": 0.04 },
+            "typographyRef": "heading",
+            "colorRef": "primary",
+            "text": "Acme"
+          }
+        ]
+      },
+      {
+        "id": "hero",
+        "type": "frame",
+        "box": { "x": 0, "y": 0.08, "width": 1, "height": 0.5 },
+        "children": [
+          {
+            "id": "hero-title",
+            "type": "text",
+            "box": { "x": 0.1, "y": 0.15, "width": 0.6, "height": 0.1 },
+            "typographyRef": "heading",
+            "colorRef": "ink",
+            "text": "Build faster"
+          },
+          {
+            "id": "hero-cta",
+            "type": "button",
+            "box": { "x": 0.1, "y": 0.3, "width": 0.15, "height": 0.06 },
+            "typographyRef": "body",
+            "colorRef": "primary",
+            "text": "Get started"
+          }
+        ]
+      }
+    ]
+  },
+  "typography": {
+    "heading": { "fontFamily": "Inter", "fontSizePx": 40, "fontWeight": 700, "lineHeight": 1.2 },
+    "body": { "fontFamily": "Inter", "fontSizePx": 16, "fontWeight": 400, "lineHeight": 1.5 }
+  },
+  "palette": {
+    "bg": "#ffffff",
+    "ink": "#111111",
+    "primary": "#2563eb"
+  },
+  "assets": []
+}

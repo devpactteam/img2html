@@ -1,0 +1,60 @@
+{
+  "canvas": { "widthPx": 480, "heightPx": 640 },
+  "layout": {
+    "id": "root",
+    "type": "frame",
+    "box": { "x": 0, "y": 0, "width": 1, "height": 1 },
+    "backgroundRef": "bg",
+    "children": [
+      {
+        "id": "form",
+        "type": "frame",
+        "box": { "x": 0.1, "y": 0.1, "width": 0.8, "height": 0.5 },
+        "children": [
+          {
+            "id": "email-input",
+            "type": "input",
+            "box": { "x": 0.1, "y": 0.15, "width": 0.8, "height": 0.06 },
+            "typographyRef": "body",
+            "colorRef": "ink"
+          },
+          {
+            "id": "submit",
+            "type": "button",
+            "box": { "x": 0.1, "y": 0.25, "width": 0.8, "height": 0.06 },
+            "typographyRef": "body",
+            "colorRef": "onPrimary",
+            "backgroundRef": "primary",
+            "text": "Sign up"
+          },
+          {
+            "id": "avatar",
+            "type": "image",
+            "box": { "x": 0.4, "y": 0.02, "width": 0.2, "height": 0.1 },
+            "assetRef": "avatar-photo"
+          },
+          {
+            "id": "features",
+            "type": "list",
+            "box": { "x": 0.1, "y": 0.35, "width": 0.8, "height": 0.1 },
+            "typographyRef": "body",
+            "colorRef": "ink",
+            "text": "Feature one, feature two"
+          }
+        ]
+      }
+    ]
+  },
+  "typography": {
+    "body": { "fontFamily": "Roboto", "fontSizePx": 14, "fontWeight": 400, "lineHeight": 1.4 }
+  },
+  "palette": {
+    "bg": "#ffffff",
+    "ink": "#111827",
+    "primary": "#16a34a",
+    "onPrimary": "#ffffff"
+  },
+  "assets": [
+    { "id": "avatar-photo", "kind": "image", "description": "user avatar photo" }
+  ]
+}

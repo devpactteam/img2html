@@ -60,7 +60,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
 
 ## Phase 2 — Stage A: Spec extraction
 
-- [ ] T2.1 Spec JSON schema (layout tree, grid, typography, palette, asset
+- [x] T2.1 Spec JSON schema (layout tree, grid, typography, palette, asset
       manifest) + validator.
       *Accept:* schema validates 3 hand-written fixture specs; rejects 3 broken ones.
 

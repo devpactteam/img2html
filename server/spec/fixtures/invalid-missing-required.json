@@ -1,0 +1,14 @@
+{
+  "canvas": { "widthPx": 1024, "heightPx": 768 },
+  "layout": {
+    "id": "root",
+    "type": "frame",
+    "box": { "x": 0, "y": 0, "width": 1, "height": 1 }
+  },
+  "typography": {
+    "body": { "fontFamily": "Inter", "fontSizePx": 16, "fontWeight": 400 }
+  },
+  "palette": {
+    "bg": "#ffffff"
+  }
+}

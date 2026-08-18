@@ -1,0 +1,25 @@
+{
+  "canvas": { "widthPx": 1024, "heightPx": 768 },
+  "layout": {
+    "id": "root",
+    "type": "frame",
+    "box": { "x": 0, "y": 0, "width": 1.5, "height": 1 },
+    "children": [
+      {
+        "id": "child",
+        "type": "text",
+        "box": { "x": 0.1, "y": 0.1, "width": 0.2, "height": 0.1 },
+        "typographyRef": "body",
+        "colorRef": "ink",
+        "text": "hello"
+      }
+    ]
+  },
+  "typography": {
+    "body": { "fontFamily": "Inter", "fontSizePx": 16, "fontWeight": 400 }
+  },
+  "palette": {
+    "ink": "#000000"
+  },
+  "assets": []
+}

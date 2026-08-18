@@ -1,0 +1,61 @@
+{
+  "canvas": { "widthPx": 1200, "heightPx": 800 },
+  "layout": {
+    "id": "root",
+    "type": "frame",
+    "box": { "x": 0, "y": 0, "width": 1, "height": 1 },
+    "backgroundRef": "bg",
+    "grid": { "columns": 3, "rows": 1, "columnGap": 16, "rowGap": 16 },
+    "children": [
+      {
+        "id": "card-1",
+        "type": "frame",
+        "box": { "x": 0.02, "y": 0.05, "width": 0.3, "height": 0.4 },
+        "backgroundRef": "cardBg",
+        "children": [
+          {
+            "id": "card-1-icon",
+            "type": "icon",
+            "box": { "x": 0.04, "y": 0.08, "width": 0.05, "height": 0.05 },
+            "assetRef": "icon-star"
+          },
+          {
+            "id": "card-1-title",
+            "type": "text",
+            "box": { "x": 0.04, "y": 0.15, "width": 0.24, "height": 0.05 },
+            "typographyRef": "cardTitle",
+            "colorRef": "ink",
+            "text": "Fast"
+          }
+        ]
+      },
+      {
+        "id": "card-2",
+        "type": "frame",
+        "box": { "x": 0.35, "y": 0.05, "width": 0.3, "height": 0.4 },
+        "backgroundRef": "cardBg",
+        "children": [
+          {
+            "id": "card-2-title",
+            "type": "text",
+            "box": { "x": 0.37, "y": 0.15, "width": 0.24, "height": 0.05 },
+            "typographyRef": "cardTitle",
+            "colorRef": "ink",
+            "text": "Secure"
+          }
+        ]
+      }
+    ]
+  },
+  "typography": {
+    "cardTitle": { "fontFamily": "Inter", "fontSizePx": 20, "fontWeight": 600, "lineHeight": 1.3, "letterSpacingPx": 0.2 }
+  },
+  "palette": {
+    "bg": "#f9fafb",
+    "cardBg": "#ffffff",
+    "ink": "#1f2937"
+  },
+  "assets": [
+    { "id": "icon-star", "kind": "icon", "description": "star icon" }
+  ]
+}
