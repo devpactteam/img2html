@@ -24,7 +24,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
       *Accept:* unit tests cover insert/read of each table; DB file lands in
       `DATA_DIR`.
 
-- [ ] T0.4 `npm run doctor`: checks Node $\ge 20$, Chromium present, `DATA_DIR`
+- [x] T0.4 `npm run doctor`: checks Node $\ge 20$, Chromium present, `DATA_DIR`
       writable, LLM key valid (1-token ping to `LLM_BASE_URL`), prints a
       pass/fail table, exit code reflects result.
       *Accept:* passes on a correctly configured machine; each induced failure
