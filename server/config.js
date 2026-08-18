@@ -27,7 +27,8 @@ const DEFAULTS = {
   DATA_DIR: "./data",
   PORT: "8787",
   PUBLIC_BASE_URL: "http://localhost:8787",
-  NODE_ENV: "development"
+  NODE_ENV: "development",
+  QUEUE_CONCURRENCY: "2"
 };
 
 const REQUIRED = ["LLM_API_KEY"];
@@ -80,6 +81,13 @@ export function loadConfig(env = process.env) {
     );
   }
 
+  const queueConcurrency = Number(merged.QUEUE_CONCURRENCY);
+  if (!Number.isInteger(queueConcurrency) || queueConcurrency < 1) {
+    throw new Error(
+      `Invalid QUEUE_CONCURRENCY: "${merged.QUEUE_CONCURRENCY}" (must be a positive integer)`
+    );
+  }
+
   return {
     LLM_API_KEY: merged.LLM_API_KEY,
     LLM_BASE_URL: merged.LLM_BASE_URL,
@@ -92,7 +100,8 @@ export function loadConfig(env = process.env) {
     DATA_DIR: merged.DATA_DIR,
     PORT: port,
     PUBLIC_BASE_URL: merged.PUBLIC_BASE_URL,
-    NODE_ENV: merged.NODE_ENV
+    NODE_ENV: merged.NODE_ENV,
+    QUEUE_CONCURRENCY: queueConcurrency
   };
 }
 

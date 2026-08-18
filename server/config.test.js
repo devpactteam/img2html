@@ -16,6 +16,7 @@ describe("loadConfig", () => {
     expect(cfg.MAX_VERIFY_ROUNDS).toBe(5);
     expect(cfg.PORT).toBe(8787);
     expect(cfg.DATA_DIR).toBe("./data");
+    expect(cfg.QUEUE_CONCURRENCY).toBe(2);
   });
 
   it("throws naming the missing variable when LLM_API_KEY is absent", () => {

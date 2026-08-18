@@ -45,7 +45,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
       that the configured base URL and per-stage model are used + degradation
       chain triggers on simulated rejection.
 
-- [ ] T1.2 Job orchestrator: p-queue (concurrency from env, default 2), job
+- [x] T1.2 Job orchestrator: p-queue (concurrency from env, default 2), job
       state machine `created → spec → assets → codegen → verify →
       done/failed/awaiting_human`, every transition an event row. Jobs
       resumable after process restart from last completed stage.
