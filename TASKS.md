@@ -64,7 +64,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
       manifest) + validator.
       *Accept:* schema validates 3 hand-written fixture specs; rejects 3 broken ones.
 
-- [ ] T2.2 Stage A implementation: image → `MODEL_SPEC` → validated spec JSON;
+- [x] T2.2 Stage A implementation: image → `MODEL_SPEC` → validated spec JSON;
       invalid model output triggers one repair round with the validation errors.
       *Accept:* fixture image produces a valid spec end-to-end against the live
       API (manual check) and against a mocked client (CI).

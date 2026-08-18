@@ -3,14 +3,16 @@ import { config, maskSecret } from "./config.js";
 import { createAccessors, openDb } from "./db/index.js";
 import { logger } from "./logger.js";
 import { createOrchestrator } from "./orchestrator/index.js";
+import { createSpecHandler } from "./pipeline/spec.js";
 
 const rawDb = openDb(config.DATA_DIR);
 const db = createAccessors(rawDb);
 
-// Stage handlers are stubbed until their pipeline tasks (Phase 2+) land;
-// each currently no-ops so the state machine can be exercised end-to-end.
+// Stage A (spec) is implemented; remaining stages are stubbed until their
+// pipeline tasks (Phase 3+) land, so the state machine can still be
+// exercised end-to-end.
 const handlers = {
-  spec: async () => "continue",
+  spec: createSpecHandler({ db }),
   assets: async () => "continue",
   codegen: async () => "continue",
   verify: async () => "continue"

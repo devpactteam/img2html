@@ -52,6 +52,12 @@ export function createAccessors(db) {
       ).run(status, id);
       return this.getJob(id);
     },
+    updateJobSpec(id, specJson) {
+      db.prepare(
+        `UPDATE jobs SET spec_json = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?`
+      ).run(specJson, id);
+      return this.getJob(id);
+    },
 
     // events
     insertEvent(event) {
