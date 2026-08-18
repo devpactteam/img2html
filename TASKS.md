@@ -71,7 +71,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
 
 ## Phase 3 — Stage B: Asset resolution
 
-- [ ] T3.1 Iconify search resolver for icons named in the asset manifest.
+- [x] T3.1 Iconify search resolver for icons named in the asset manifest.
       *Accept:* unit test resolves "shopping cart icon" to an Iconify SVG.
 
 - [ ] T3.2 Vectorizer via `imagetracerjs` for flat graphics + crop-fallback
