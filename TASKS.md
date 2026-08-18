@@ -19,7 +19,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
       *Accept:* unit tests — valid env loads, missing `LLM_API_KEY` throws with
       the variable name in the message, key never appears unmasked in logs.
 
-- [ ] T0.3 SQLite schema via better-sqlite3: `jobs`, `events`, `rounds`,
+- [x] T0.3 SQLite schema via better-sqlite3: `jobs`, `events`, `rounds`,
       `assets`, `comments` tables + accessor module. WAL mode on.
       *Accept:* unit tests cover insert/read of each table; DB file lands in
       `DATA_DIR`.
