@@ -13,7 +13,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
       *Accept:* `npm install && npm test` runs (zero tests OK), `npm run dev`
       starts Fastify on `PORT` and Vite on 5173.
 
-- [ ] T0.2 `config.js`: loads/validates `.env` (required: `LLM_API_KEY`;
+- [x] T0.2 `config.js`: loads/validates `.env` (required: `LLM_API_KEY`;
       defaults per README). Fails fast with named missing keys; masks the key
       in any output.
       *Accept:* unit tests — valid env loads, missing `LLM_API_KEY` throws with

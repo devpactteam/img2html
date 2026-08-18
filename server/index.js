@@ -1,17 +1,18 @@
-import "dotenv/config";
 import Fastify from "fastify";
+import { config, maskSecret } from "./config.js";
 import { logger } from "./logger.js";
-
-const port = Number(process.env.PORT) || 8787;
 
 const app = Fastify({ loggerInstance: logger });
 
 app.get("/api/health", async () => ({ ok: true }));
 
 app
-  .listen({ port, host: "0.0.0.0" })
+  .listen({ port: config.PORT, host: "0.0.0.0" })
   .then(() => {
-    logger.info({ port }, "img2html server listening");
+    logger.info(
+      { port: config.PORT, llmApiKey: maskSecret(config.LLM_API_KEY) },
+      "img2html server listening"
+    );
   })
   .catch((err) => {
     logger.error({ err }, "failed to start server");
