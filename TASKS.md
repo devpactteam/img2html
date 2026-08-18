@@ -52,7 +52,7 @@ Rules: execute in order, one task at a time, check `[x]` only after the
       *Accept:* unit test drives a fake pipeline through all states; kill/renew
       test resumes from the correct stage.
 
-- [ ] T1.3 REST + SSE API: `POST /api/jobs` (image upload, target stack),
+- [x] T1.3 REST + SSE API: `POST /api/jobs` (image upload, target stack),
       `GET /api/jobs`, `GET /api/jobs/:id`, `GET /api/jobs/:id/events` (SSE),
       artifact download routes.
       *Accept:* integration test uploads an image, receives job id, streams at
