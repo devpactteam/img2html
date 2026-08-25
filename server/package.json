@@ -18,7 +18,9 @@
     "pino-pretty": "^13.0.0",
     "openai": "^4.80.1",
     "playwright": "^1.49.1",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.4.7",
+    "imagetracerjs": "^1.2.6",
+    "sharp": "^0.35.3"
   },
   "devDependencies": {
     "form-data": "^4.0.1"
