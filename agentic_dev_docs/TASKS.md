@@ -74,42 +74,42 @@ Rules: execute in order, one task at a time, check `[x]` only after the
 - [x] T3.1 Iconify search resolver for icons named in the asset manifest.
       *Accept:* unit test resolves "shopping cart icon" to an Iconify SVG.
 
-- [ ] T3.2 Vectorizer via `imagetracerjs` for flat graphics + crop-fallback
+- [x] T3.2 Vectorizer via `imagetracerjs` for flat graphics + crop-fallback
       (cut region from reference) for photos/complex assets, with an automatic
       quality gate deciding vector vs crop.
       *Accept:* fixture logo vectorizes; fixture photo falls back to crop.
 
-- [ ] T3.3 HITL pause: ambiguous assets set job to `awaiting_human`, persist
+- [x] T3.3 HITL pause: ambiguous assets set job to `awaiting_human`, persist
       candidates; `POST /api/jobs/:id/assets/:assetId/choose` resumes the job
       and records the decision event.
       *Accept:* integration test pauses on an ambiguous fixture and resumes on choice.
 
 ## Phase 4 — Stage C: Codegen
 
-- [ ] T4.1 Tailwind-first HTML generation from spec via `MODEL_CODEGEN`,
+- [x] T4.1 Tailwind-first HTML generation from spec via `MODEL_CODEGEN`,
       assets inlined/linked from Stage B output; output written to
       `DATA_DIR/jobs/<id>/src/`.
       *Accept:* fixture spec yields HTML that Playwright renders without
       console errors.
 
-- [ ] T4.2 Transpile step to target stack (Vue SFC / Nuxt pages / plain CSS)
+- [x] T4.2 Transpile step to target stack (Vue SFC / Nuxt pages / plain CSS)
       as a second `MODEL_CODEGEN` pass with stack-specific system prompts;
       multi-file output supported.
       *Accept:* same fixture produces a valid Vue SFC that `vite build` compiles.
 
 ## Phase 5 — Stage D: Verification loop
 
-- [ ] T5.1 Renderer: Playwright screenshots the generated page at the
+- [x] T5.1 Renderer: Playwright screenshots the generated page at the
       reference image's dimensions; normalization (scale, background).
       *Accept:* deterministic screenshot for a static fixture (two runs, zero diff).
 
-- [ ] T5.2 Differ: `pixelmatch` diff image + `ssim.js` score per round, region
+- [x] T5.2 Differ: `pixelmatch` diff image + `ssim.js` score per round, region
       extraction of worst-mismatch rectangles; artifacts saved under
       `rounds/<n>/`.
       *Accept:* unit test on a known-different fixture pair returns SSIM in the
       expected range and $\ge 1$ mismatch region.
 
-- [ ] T5.3 Patch loop: mismatch region crops (reference + render) →
+- [x] T5.3 Patch loop: mismatch region crops (reference + render) →
       `MODEL_FEEDBACK` → region-scoped patch instructions → `MODEL_CODEGEN`
       applies; loop until SSIM $\ge$ `SSIM_TARGET` or `MAX_VERIFY_ROUNDS`;
       each round logged with score progression.
@@ -118,53 +118,53 @@ Rules: execute in order, one task at a time, check `[x]` only after the
 
 ## Phase 6 — GUI
 
-- [ ] T6.1 GUI shell + job dashboard: upload form (image + target stack), job
+- [x] T6.1 GUI shell + job dashboard: upload form (image + target stack), job
       list with per-stage status badges, live updates via SSE, SSIM
       progression chart per job.
       *Accept:* Playwright GUI test uploads a fixture and sees stage badges advance.
 
-- [ ] T6.2 Preview hosting: server serves each job's current generated code at
+- [x] T6.2 Preview hosting: server serves each job's current generated code at
       `/api/jobs/:id/preview/` (static, updated on every round/edit), consumed
       by a sandboxed iframe (`sandbox="allow-scripts"`).
       *Accept:* iframe renders the generated page; response headers confirm
       sandbox-safe serving; preview updates after a simulated new round.
 
-- [ ] T6.3 **Side-by-side comparison view**: reference image left, live
+- [x] T6.3 **Side-by-side comparison view**: reference image left, live
       preview iframe right; synchronized zoom + scroll; round selector to view
       any historical round; updates automatically on new rounds via SSE.
       *Accept:* Playwright GUI test — both panes visible, zoom stays in sync,
       switching rounds swaps the preview content.
 
-- [ ] T6.4 Onion-skin mode: overlay preview on reference with an opacity
+- [x] T6.4 Onion-skin mode: overlay preview on reference with an opacity
       slider ($0$–$100\%$), toggle between side-by-side and overlay.
       *Accept:* GUI test toggles overlay and asserts opacity style changes.
 
-- [ ] T6.5 Region comments: rectangle selection (Cropper.js) on either pane +
+- [x] T6.5 Region comments: rectangle selection (Cropper.js) on either pane +
       comment box; submits a region-scoped `MODEL_EDIT` patch request; comment
       + resulting patch persisted and shown in the job timeline.
       *Accept:* mocked-LLM GUI test draws a region, submits a comment, sees a
       new round appear with the comment in the timeline.
 
-- [ ] T6.6 **Code review panel (Monaco)**: file tree of generated sources,
+- [x] T6.6 **Code review panel (Monaco)**: file tree of generated sources,
       syntax highlighting, read-only diff view between any two rounds, and an
       edit mode — saving a manual edit re-renders the preview iframe
       immediately and persists a `manual_edit` event with the diff.
       *Accept:* GUI test edits a color in Monaco, sees the iframe update, and
       finds the `manual_edit` event via the API.
 
-- [ ] T6.7 HITL asset resolution screen: candidate gallery (Iconify results /
+- [x] T6.7 HITL asset resolution screen: candidate gallery (Iconify results /
       traced vector / crop), pick-one flow wired to T3.3 endpoint.
       *Accept:* GUI test resolves a paused fixture job and it proceeds.
 
 ## Phase 7 — Production
 
-- [ ] T7.1 `npm run build`: Vite build served statically by Fastify;
+- [x] T7.1 `npm run build`: Vite build served statically by Fastify;
       production error pages; graceful shutdown (finish in-flight round,
       persist state).
       *Accept:* production-mode smoke test — GUI loads from Fastify alone on
       `PORT`, SIGTERM mid-round resumes correctly on restart.
 
-- [ ] T7.2 Deployment assets: systemd unit + Nginx config as in README,
+- [x] T7.2 Deployment assets: systemd unit + Nginx config as in README,
       verified doc walkthrough on a clean Ubuntu VM.
       *Accept:* README steps executed top-to-bottom produce a working instance
       behind Nginx with live SSE.

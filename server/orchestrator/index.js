@@ -107,9 +107,27 @@ export function createOrchestrator({ db, handlers, concurrency = config.QUEUE_CO
 
   /**
    * Resumes a single paused (awaiting_human) job, e.g. after a human decision.
+   * Restores the paused stage from the last awaiting_human transition event so
+   * runStages continues from where the pipeline paused.
    * @param {string} jobId
    */
   function resume(jobId) {
+    const job = db.getJob(jobId);
+    if (!job || !PAUSED_STATES.has(job.status)) return Promise.resolve();
+
+    const pauseEvent = db
+      .listEventsForJob(jobId)
+      .reverse()
+      .find((event) => event.type === "stage_transition" && event.payload_json?.includes('"awaiting_human"'));
+    let pausedStage = null;
+    if (pauseEvent) {
+      try {
+        pausedStage = JSON.parse(pauseEvent.payload_json).stage || null;
+      } catch {
+        pausedStage = null;
+      }
+    }
+    db.updateJobStatus(jobId, pausedStage || "assets");
     return enqueue(jobId);
   }
 

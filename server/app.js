@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import Fastify from "fastify";
 import multipart from "@fastify/multipart";
 import { logger } from "./logger.js";
@@ -21,5 +23,41 @@ export async function buildApp({ db, orchestrator, dataDir }) {
 
   await app.register(registerJobRoutes, { db, orchestrator, dataDir });
 
+  const webDist = path.resolve("web/dist");
+  if (fs.existsSync(webDist)) {
+    app.setNotFoundHandler(async (request, reply) => {
+      if (request.raw.url.startsWith("/api/")) {
+        return reply.code(404).send({ error: "not found" });
+      }
+      const assetPath = path.join(webDist, request.raw.url.replace(/^\/+/, ""));
+      if (
+        assetPath.startsWith(webDist) &&
+        fs.existsSync(assetPath) &&
+        fs.statSync(assetPath).isFile()
+      ) {
+        return reply.sendFile
+          ? reply.sendFile(assetPath)
+          : reply.type(guessType(assetPath)).send(fs.createReadStream(assetPath));
+      }
+      const indexFallback = path.join(webDist, "index.html");
+      return reply
+        .type("text/html")
+        .send(fs.createReadStream(indexFallback));
+    });
+  }
+
   return app;
+}
+
+function guessType(filePath) {
+  const map = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".json": "application/json"
+  };
+  return map[path.extname(filePath)] || "application/octet-stream";
 }

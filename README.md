@@ -52,7 +52,12 @@ The web GUI (Vue 3 + Vite + Tailwind) is the primary way to run and review jobs:
 No Docker, no Redis, no system databases — persistence is `better-sqlite3`,
 queueing is in-process `p-queue`.
 
-## Quick start (development)
+## Running in development
+
+The dev setup runs two processes side by side: the Fastify API server (with
+`node --watch` hot reload) and the Vite dev server for the Vue GUI (HMR). The
+Vite dev server proxies all `/api/*` requests to Fastify, so you only open
+one URL in the browser: `http://localhost:5173`.
 
 bash
 git clone <repo> img2html && cd img2html
@@ -62,7 +67,47 @@ cp .env.example .env   # then edit: at minimum set LLM_API_KEY
 npm run doctor         # checks node version, chromium, data dir, LLM key valid (1-token ping)
 npm run dev            # Fastify API + Vite dev server
 
-Open `http://localhost:5173`, upload an image, pick a target stack, run the job.
+| Process | URL | Purpose |
+|---|---|---|
+| Vite dev server | `http://localhost:5173` | Vue GUI with hot module reload — **open this** |
+| Fastify API | `http://localhost:8787` | REST + SSE backend (proxied through Vite) |
+
+Upload an image, pick a target stack, run the job.
+
+Useful dev commands:
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start API + GUI concurrently (dev mode) |
+| `npm test` | Run the full Vitest suite (server unit + integration tests) |
+| `npm run doctor` | Health check: Node ≥ 20, Chromium, writable `DATA_DIR`, valid LLM key |
+| `npm run build` | Production build of the Vue GUI into `web/dist` |
+
+## Running in production
+
+In production there is no Vite dev server. The Vue GUI is built once into
+static files (`web/dist`) and Fastify serves those files directly, together
+with the API, on a single port (`PORT`, default `8787`). You open
+`http://your-server:8787` — no second process required.
+
+Minimal production start:
+
+bash
+npm ci --omit=dev
+npx playwright install --with-deps chromium
+npm run build
+cp .env.example .env    # set LLM_API_KEY, NODE_ENV=production, PUBLIC_BASE_URL
+npm run start -w server # or: node server/index.js
+
+The server handles graceful shutdown: on SIGTERM/SIGINT it finishes in-flight
+pipeline work, persists job state, then exits. Interrupted jobs resume from
+their last completed stage on restart.
+
+For a full Ubuntu + systemd + Nginx deployment walkthrough (service unit,
+reverse proxy with SSE-friendly settings, verification steps), see
+[deploy/README.md](deploy/README.md). The referenced config files live next
+to it: [deploy/img2html.service](deploy/img2html.service) and
+[deploy/nginx.conf](deploy/nginx.conf).
 
 ## Environment variables
 
@@ -99,51 +144,15 @@ img2html/
 
 ## Deployment (production, Ubuntu + systemd + Nginx)
 
-bash
-# as a dedicated user, e.g. img2html
-cd /opt/img2html
-npm ci --omit=dev
-npx playwright install --with-deps chromium
-npm run build          # builds the Vue GUI into server-served static files
-nano .env              # set LLM_API_KEY, NODE_ENV=production, PUBLIC_BASE_URL
+A complete step-by-step walkthrough lives in
+[deploy/README.md](deploy/README.md). In summary:
 
-`/etc/systemd/system/img2html.service`:
-
-ini
-[Unit]
-Description=img2html
-After=network.target
-
-[Service]
-User=img2html
-WorkingDirectory=/opt/img2html
-EnvironmentFile=/opt/img2html/.env
-ExecStart=/usr/bin/node server/index.js
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-
-Nginx reverse proxy (SSE needs buffering off):
-
-nginx
-server {
-    server_name img2html.example.com;
-    client_max_body_size 25m;
-
-    location / {
-        proxy_pass http://127.0.0.1:8787;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_buffering off;          # required for live job events (SSE)
-        proxy_read_timeout 3600s;
-    }
-}
-
-bash
-sudo systemctl enable --now img2html
-npm run doctor   # verify everything on the server too
+1. Build and install dependencies on the server (see the walkthrough).
+2. Copy [deploy/img2html.service](deploy/img2html.service) into
+   `/etc/systemd/system/`.
+3. Copy [deploy/nginx.conf](deploy/nginx.conf) into
+   `/etc/nginx/sites-available/` and enable it.
+4. Run `npm run doctor` on the server to verify the setup.
 
 ## Operational notes
 
