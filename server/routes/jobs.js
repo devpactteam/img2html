@@ -15,39 +15,54 @@ const TARGET_STACKS = new Set(["html", "vue", "nuxt", "css"]);
  */
 export async function registerJobRoutes(app, { db, orchestrator, dataDir }) {
   app.post("/api/jobs", async (request, reply) => {
-    const data = await request.file();
-    if (!data) {
+    let targetStack;
+    let upload;
+
+    for await (const part of request.parts()) {
+      if (part.type === "field") {
+        if (part.fieldname === "targetStack") targetStack = part.value;
+        continue;
+      }
+
+      if (part.fieldname !== "image" || upload) {
+        part.file.resume();
+        continue;
+      }
+
+      const jobId = randomUUID();
+      const jobDir = path.join(dataDir, "jobs", jobId);
+      fs.mkdirSync(jobDir, { recursive: true });
+
+      const ext = path.extname(part.filename) || ".png";
+      const sourceImagePath = path.join(jobDir, `source${ext}`);
+      await pipeline(part.file, fs.createWriteStream(sourceImagePath));
+      upload = { jobId, jobDir, sourceImagePath };
+    }
+
+    if (!upload) {
       return reply.code(400).send({ error: "image file is required (field 'image')" });
     }
 
-    const targetStack = data.fields?.targetStack?.value;
     if (!targetStack || !TARGET_STACKS.has(targetStack)) {
+      fs.rmSync(upload.jobDir, { recursive: true, force: true });
       return reply.code(400).send({
         error: `targetStack is required and must be one of: ${[...TARGET_STACKS].join(", ")}`
       });
     }
 
-    const jobId = randomUUID();
-    const jobDir = path.join(dataDir, "jobs", jobId);
-    fs.mkdirSync(jobDir, { recursive: true });
-
-    const ext = path.extname(data.filename) || ".png";
-    const sourceImagePath = path.join(jobDir, `source${ext}`);
-    await pipeline(data.file, fs.createWriteStream(sourceImagePath));
-
     const job = db.insertJob({
-      id: jobId,
+      id: upload.jobId,
       target_stack: targetStack,
-      source_image_path: sourceImagePath
+      source_image_path: upload.sourceImagePath
     });
     db.insertEvent({
-      job_id: jobId,
+      job_id: upload.jobId,
       type: "job_created",
       actor: "user",
       payload_json: JSON.stringify({ targetStack })
     });
 
-    orchestrator.enqueue(jobId);
+    orchestrator.enqueue(upload.jobId);
 
     return reply.code(201).send(job);
   });

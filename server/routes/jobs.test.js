@@ -71,6 +71,18 @@ describe("POST /api/jobs", () => {
     expect(listRes.json()).toHaveLength(1);
   });
 
+  it("accepts targetStack when it follows the image part", async () => {
+    const form = new globalThis.FormData();
+    form.append("image", new Blob([Buffer.alloc(88_000)], { type: "image/png" }), "mock.png");
+    form.append("targetStack", "html");
+
+    const address = await app.listen({ port: 0, host: "127.0.0.1" });
+    const res = await fetch(`${address}/api/jobs`, { method: "POST", body: form });
+
+    expect(res.status).toBe(201);
+    expect((await res.json()).target_stack).toBe("html");
+  });
+
   it("rejects an upload missing targetStack", async () => {
     const form = new FormData();
     form.append("image", Buffer.from("fake-png-bytes"), {
